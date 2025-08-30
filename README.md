@@ -10,41 +10,20 @@
   - Add vehicles with name, capacity, and tyre count.
   - Search for available vehicles based on capacity, route (pincodes), and start time, accounting for existing bookings.
   - Create and cancel bookings with conflict checking to prevent overlaps.
-- **Frontend**:
-  - Add new vehicles via a form.
-  - Search for available vehicles with filters for capacity, route, and time.
-  - Display search results with vehicle details and estimated ride duration.
-  - View and cancel existing bookings.
-  - Responsive UI with loading states, success/error feedback, and a professional design.
 
 ### Tech Stack
 
 - **Backend**: Node.js, Express, MongoDB, Jest (for testing)
-- **Frontend**: React.js, Tailwind CSS, Axios, Heroicons, Headless UI
 - **Environment**: MongoDB running locally, Node.js v14+, npm
 
 ---
 
 ## Backend Documentation
 
-### Setup Instructions
+### Instructions
 
-1. **Create Project Directory**:
 
-   ```bash
-   mkdir fleetlink-backend
-   cd fleetlink-backend
-   npm init -y
-   ```
-
-2. **Install Dependencies**:
-
-   ```bash
-   npm install express mongoose body-parser dotenv
-   npm install --save-dev jest supertest
-   ```
-
-3. **Project Structure**:
+1. **Project Structure**:
 
    ```
    fleetlink-backend/
@@ -67,7 +46,7 @@
    ├── package.json
    ```
 
-4. **Configure Environment**:
+2. **Configure Environment**:
    Create `.env`:
 
    ```
@@ -77,10 +56,11 @@
 
    Ensure MongoDB is running locally.
 
-5. **Run the Backend**:
+3. **Run the Backend**:
 
    ```bash
    npm start
+   nodemon start
    ```
 
    The server runs on `http://localhost:4000`.
@@ -252,7 +232,7 @@ Fetches all bookings (added for frontend integration).
 
 ### Backend Notes
 
-- **Ride Duration Calculation**: The simplified formula `Math.abs(parseInt(toPincode) - parseInt(fromPincode)) % 24` is a placeholder. In production, use a real routing API (e.g., Google Maps) for accurate duration estimates.
+- **Ride Duration Calculation**: The simplified formula `Math.abs(parseInt(toPincode) - parseInt(fromPincode)) % 24` is a placeholder. 
 - **Data Integrity**: The backend validates inputs and checks for booking conflicts to ensure reliability.
 - **Testing**: Jest tests cover vehicle addition, availability checks, booking creation, and cancellation, including edge cases like overlapping bookings.
 
